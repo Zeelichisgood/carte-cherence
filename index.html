@@ -496,7 +496,7 @@ footer a{text-decoration:underline;}
 </div>
 
 <footer>
-  Fond de carte © contributeurs OpenStreetMap · Photos : sites officiels, Wikimedia Commons, offices de tourisme &amp; annuaires · Notes &amp; avis relevés en août et septembre 2026<br>
+  Fond de carte © IGN (Plan IGN) · Photos : sites officiels, Wikimedia Commons, offices de tourisme &amp; annuaires · Notes &amp; avis relevés en août et septembre 2026<br>
   Imprimable (⌘/Ctrl+P) pour une version papier sans réseau
 </footer>
 
@@ -1853,9 +1853,11 @@ function buildList() {
 
 function init() {
   map = L.map("map", { scrollWheelZoom: true, zoomSnap: 0.5 });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  /* Fond « Plan IGN » (Géoplateforme, sans clé). Il s'affiche aussi quand la page
+     est ouverte depuis un fichier local, ce que les serveurs d'OpenStreetMap refusent. */
+  L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/png", {
     maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    attribution: '&copy; <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a>'
   }).addTo(map);
 
   const coreBounds = [];
